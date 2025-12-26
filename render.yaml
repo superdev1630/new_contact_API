@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: new-contacts-api
+    env: python
+    plan: free
+    autoDeploy: true
+    buildCommand: |
+      pip install -U pip
+      pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11"
+        
+# Exported from Render on 2025-11-14T16:18:00Z
+version: "1"
+projects:
+- name: New Contacts
+  environments:
+  - name: Production
+    databases:
+    - name: new-contacts-db
+      databaseName: new_contacts_db
+      user: new_contacts_db_user
+      plan: basic-256mb
+      region: oregon
+      ipAllowList:
+      - source: 0.0.0.0/0
+        description: everywhere
+      postgresMajorVersion: "17"
+      diskSizeGB: 1
